@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EY India | Weather Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-top">
+      <p class="brand-label"><strong>EY</strong> INDIA <span>DEMO</span></p>
+      <p class="header-context">WEATHER INTELLIGENCE</p>
+    </div>
+    <div class="hero-copy">
+      <p class="eyebrow">A clearer view of what's ahead</p>
+      <h1>Weather Dashboard</h1>
+      <p class="hero-description">
+        Local conditions, hourly trends and a 7-day outlook for cities across India.
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="search-panel" aria-label="Find city weather">
+      <div class="search-panel-heading">
+        <div>
+          <p class="eyebrow">Explore local forecasts</p>
+          <h2>Where are we looking?</h2>
+        </div>
+        <span class="data-badge"><span aria-hidden="true"></span> LIVE DATA</span>
+      </div>
+
+      <form id="search-form" class="search-bar" role="search" autocomplete="off">
+        <label for="city-input" class="visually-hidden">City name</label>
+        <input id="city-input" name="q" type="search" placeholder="Enter an Indian city..."
+               required minlength="2" maxlength="100"
+               aria-autocomplete="list" aria-controls="suggestions">
+        <button id="search-btn" type="submit">
+          <span>Get forecast</span>
+          <span aria-hidden="true">→</span>
+        </button>
+        <ul id="suggestions" class="suggestions" role="listbox" hidden></ul>
+      </form>
+
+      <div class="quick-cities" aria-label="Quick search popular Indian cities">
+        <span class="quick-cities-label">QUICK SEARCH</span>
+        <button type="button" data-city="Mumbai">Mumbai</button>
+        <button type="button" data-city="Bengaluru">Bengaluru</button>
+        <button type="button" data-city="New Delhi">New Delhi</button>
+        <button type="button" data-city="Hyderabad">Hyderabad</button>
+        <button type="button" data-city="Chennai">Chennai</button>
+      </div>
+    </section>
+
+    <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+
+    <section class="feature-strip" aria-label="Dashboard features">
+      <article>
+        <span class="feature-index">01</span>
+        <div><h2>Current conditions</h2><p>A useful snapshot, right now.</p></div>
+      </article>
+      <article>
+        <span class="feature-index">02</span>
+        <div><h2>Next 24 hours</h2><p>See how the day is shaping up.</p></div>
+      </article>
+      <article>
+        <span class="feature-index">03</span>
+        <div><h2>7-day outlook</h2><p>Plan ahead with confidence.</p></div>
+      </article>
+    </section>
+
+    <section id="results" class="results" aria-label="Weather results" hidden>
+      <article id="current" class="card current">
+        <h2 id="location-name"></h2>
+        <p id="current-description"></p>
+        <p id="current-temp"></p>
+        <ul id="current-details"></ul>
+      </article>
+
+      <article class="card hourly">
+        <h3>Next 24 hours</h3>
+        <canvas id="hourly-chart"></canvas>
+      </article>
+
+      <section class="daily" aria-label="7-day forecast">
+        <h3>7-day forecast</h3>
+        <div id="daily-cards" class="daily-cards"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span>EY INDIA <span aria-hidden="true">/</span> WEATHER DASHBOARD DEMO</span>
+    <span> 2026 Azhar, EY India. All rights reserved.</span>
+    <span>Weather data by Open-Meteo</span>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script type="module" src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
